@@ -3,6 +3,7 @@ import "@fontsource-variable/pixelify-sans";
 import "../styles/StackDisk.css";
 import FrameworkCassette from "../ui/FrameworkCassette.astro";
 import ToolsCabinet from "../ui/ToolsCabinet.astro";
+import { translate } from "../../i18n/translations";
 
 type Language = {
 	name: string;
@@ -35,7 +36,7 @@ const languages: Language[] = [
 				loading="lazy"
 				decoding="async"
 			/>
-			<h2 id="stack-title">Tecnologías</h2>
+			<h2 id="stack-title" data-i18n="stack.title">{translate("stack.title")}</h2>
 		</header>
 
 		<div class="stack-cards">
@@ -49,13 +50,22 @@ const languages: Language[] = [
 
 					<div class="disk-copy">
 						<p class="group-number">01 /</p>
-						<h3 id="languages-title">Lenguajes</h3>
-						<p>La base de todo<br />con lo que trabajo</p>
+						<h3 id="languages-title" data-i18n="stack.languages.title">
+							{translate("stack.languages.title")}
+						</h3>
+						<p data-i18n="stack.languages.description">
+							{translate("stack.languages.description")}
+						</p>
 					</div>
 				</div>
 
 				<div class="language-tray">
-					<ul class="language-grid" aria-label="Lenguajes de programación">
+					<ul
+						class="language-grid"
+						aria-label={translate("stack.languages.label")}
+						data-i18n-attrs
+						data-i18n-attr-aria-label="stack.languages.label"
+					>
 						{
 							languages.map((language) => (
 								<li class="language-chip">

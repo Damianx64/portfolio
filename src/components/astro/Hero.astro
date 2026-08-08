@@ -1,6 +1,7 @@
 ---
 import "@fontsource-variable/pixelify-sans";
 import CodeTerminal from "../ui/CodeTerminal.astro";
+import { translate } from "../../i18n/translations";
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -26,41 +27,51 @@ import CodeTerminal from "../ui/CodeTerminal.astro";
 		<img
 			class="hero-profile"
 			src="/images/foto_perfil.webp"
-			alt="Foto de perfil de Damian"
+		alt={translate("hero.profileAlt")}
+		data-i18n-attrs
+		data-i18n-attr-alt="hero.profileAlt"
 			loading="eager"
 			decoding="async"
 		/>
-		<h1 id="hero-title">Hola, Soy Damian</h1>
-		<p class="hero-role">Ingeniero en Sistemas Computacionales</p>
-		<p class="hero-description">
-			Apasionado por escribir código y transformar la lógica en experiencias interactivas modernas.
-			Disfruto desarrollar soluciones web y móviles escalables dentro del ecosistema de JavaScript,
-			manteniendo siempre una curiosidad constante por seguir aprendiendo.
+		<h1 id="hero-title" data-i18n="hero.title">{translate("hero.title")}</h1>
+		<p class="hero-role" data-i18n="hero.role">{translate("hero.role")}</p>
+		<p class="hero-description" data-i18n="hero.description">
+			{translate("hero.description")}
 		</p>
 	</div>
 
 	<CodeTerminal />
 
-	<div class="hero-actions" role="group" aria-label="Acciones principales" data-reveal="hero" style="--reveal-delay: 340ms">
+	<div
+		class="hero-actions"
+		role="group"
+		aria-label={translate("hero.actions")}
+		data-i18n-attrs
+		data-i18n-attr-aria-label="hero.actions"
+		data-reveal="hero"
+		style="--reveal-delay: 340ms"
+	>
 		<a class="hero-button hero-button--primary" href="#proyectos">
 			<svg viewBox="0 0 24 24" aria-hidden="true">
 				<path d="M8 5v14l11-7z" />
 			</svg>
-			<span>Ver proyectos</span>
+			<span data-i18n="hero.viewProjects">{translate("hero.viewProjects")}</span>
 		</a>
 
 		<a class="hero-button" href="#contacto">
 			<svg viewBox="0 0 24 24" aria-hidden="true">
 				<path d="M3 5.5h18v13H3zM4 7l8 6 8-6M4 18l5.5-6M20 18l-5.5-6" />
 			</svg>
-			<span>Contactar</span>
+			<span data-i18n="hero.contact">{translate("hero.contact")}</span>
 		</a>
 
 		<a
 			class="hero-button hero-button--cv"
 			href="/CV_Damian_Alexander_Aceves_Navarrete.pdf"
 			download="CV_Damian_Alexander_Aceves_Navarrete.pdf"
-			title="Descargar CV"
+			title={translate("hero.downloadCv")}
+			data-i18n-attrs
+			data-i18n-attr-title="hero.downloadCv"
 		>
 			<svg viewBox="0 0 24 24" aria-hidden="true">
 				<path d="M6 2.5h8l4 4v15H6zM14 2.5v4h4M9 12h6M9 16h6" />

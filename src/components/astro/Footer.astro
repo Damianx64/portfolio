@@ -1,5 +1,6 @@
 ---
 import "@fontsource-variable/pixelify-sans";
+import { translate } from "../../i18n/translations";
 
 interface Props {
 	homeHref?: string;
@@ -7,14 +8,20 @@ interface Props {
 
 const { homeHref = "#inicio" } = Astro.props;
 
-const initialTime = new Intl.DateTimeFormat("en-US", {
+const initialTime = new Intl.DateTimeFormat("es-MX", {
 	hour: "numeric",
 	minute: "2-digit",
 }).format(new Date());
 ---
 
 <footer class="taskbar-footer">
-	<a class="start-button" href={homeHref} aria-label="Volver al inicio">
+	<a
+		class="start-button"
+		href={homeHref}
+		aria-label={translate("footer.home")}
+		data-i18n-attrs
+		data-i18n-attr-aria-label="footer.home"
+	>
 		<img
 			src="/images/icono_windows.webp"
 			alt=""
@@ -23,22 +30,28 @@ const initialTime = new Intl.DateTimeFormat("en-US", {
 			loading="lazy"
 			decoding="async"
 		/>
-		<span>Start</span>
+		<span data-i18n="footer.start">{translate("footer.start")}</span>
 	</a>
 
 	<span class="taskbar-divider divider-after-start" aria-hidden="true"></span>
 
 	<div class="footer-messages">
-		<p class="welcome-message">Bienvenido a mi portafolio</p>
+		<p class="welcome-message" data-i18n="footer.welcome">{translate("footer.welcome")}</p>
 		<span class="message-divider" aria-hidden="true">|</span>
 		<p class="thanks-message">
 			<span class="pixel-heart" aria-hidden="true">♥</span>
-			<span>Gracias por estar aquí</span>
+			<span data-i18n="footer.thanks">{translate("footer.thanks")}</span>
 		</p>
 	</div>
 
 	<div class="system-tray">
-		<span class="volume-icon" role="img" aria-label="Volumen">
+		<span
+			class="volume-icon"
+			role="img"
+			aria-label={translate("footer.volume")}
+			data-i18n-attrs
+			data-i18n-attr-aria-label="footer.volume"
+		>
 			<svg viewBox="0 0 30 24" aria-hidden="true">
 				<path class="speaker" d="M3 9h5l6-5v16l-6-5H3z"></path>
 				<path class="sound-wave" d="M18 8c1.4 1 2 2.3 2 4s-.6 3-2 4M21 5c2.2 1.8 3.3 4.1 3.3 7S23.2 17.2 21 19"></path>
@@ -53,10 +66,12 @@ const initialTime = new Intl.DateTimeFormat("en-US", {
 	const clock = document.querySelector<HTMLTimeElement>("[data-clock]");
 
 	if (clock) {
-		const formatter = new Intl.DateTimeFormat("en-US", {
-			hour: "numeric",
-			minute: "2-digit",
-		});
+		const createFormatter = (language: string) =>
+			new Intl.DateTimeFormat(language === "en" ? "en-US" : "es-MX", {
+				hour: "numeric",
+				minute: "2-digit",
+			});
+		let formatter = createFormatter(document.documentElement.lang);
 
 		const updateClock = () => {
 			const now = new Date();
@@ -66,6 +81,11 @@ const initialTime = new Intl.DateTimeFormat("en-US", {
 
 		updateClock();
 		window.setInterval(updateClock, 15_000);
+		window.addEventListener("portfolio:translations-applied", (event) => {
+			if (!(event instanceof CustomEvent)) return;
+			formatter = createFormatter(event.detail?.language ?? "es");
+			updateClock();
+		});
 	}
 </script>
 

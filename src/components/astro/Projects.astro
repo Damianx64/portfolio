@@ -1,6 +1,7 @@
 ---
 import "@fontsource-variable/pixelify-sans";
 import ProjectsGallery from "../ui/ProjectsGallery.astro";
+import { translate } from "../../i18n/translations";
 ---
 
 <section
@@ -29,7 +30,7 @@ import ProjectsGallery from "../ui/ProjectsGallery.astro";
 				loading="lazy"
 				decoding="async"
 			/>
-			<h2 id="projects-title">Proyectos</h2>
+			<h2 id="projects-title" data-i18n="projects.title">{translate("projects.title")}</h2>
 				
 		</header>
 

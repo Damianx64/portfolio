@@ -38,6 +38,8 @@ const preloadMedia = project.gallery.find(
 ---
 
 <Layout
+	titleKey={project.metaTitleKey}
+	descriptionKey={project.summaryKey}
 	title={`${project.title} | Damian Aceves`}
 	description={project.summary}
 	preloadImage={preloadMedia?.src}

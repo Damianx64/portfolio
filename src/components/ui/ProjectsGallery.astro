@@ -2,18 +2,31 @@
 import styles from "./ProjectsGallery.module.css";
 import {
 	getProjectHref,
+	getProjectCategoryKey,
 	projects,
 	type ProjectCategory,
 } from "../../data/projects";
+import { translate, type TranslationKey } from "../../i18n/translations";
 
 // Componente interno reutilizado por la sección de proyectos.
 type ProjectFilter = "Todos" | ProjectCategory;
 
 const filters: ProjectFilter[] = ["Todos", "Web", "Móvil"];
+const filterKeys: Record<ProjectFilter, TranslationKey> = {
+	Todos: "projects.filter.all",
+	Web: "projects.filter.web",
+	Móvil: "projects.filter.mobile",
+};
 ---
 
 <div class={styles.gallery} data-projects-gallery>
-	<div class={styles.filters} role="group" aria-label="Filtrar proyectos por tipo">
+	<div
+		class={styles.filters}
+		role="group"
+		aria-label={translate("projects.filterLabel")}
+		data-i18n-attrs
+		data-i18n-attr-aria-label="projects.filterLabel"
+	>
 		{
 			filters.map((filter) => (
 				<button
@@ -23,7 +36,7 @@ const filters: ProjectFilter[] = ["Todos", "Web", "Móvil"];
 					data-project-filter={filter}
 				>
 					<span class={styles.filterCursor} aria-hidden="true">▶</span>
-					{filter}
+					<span data-i18n={filterKeys[filter]}>{translate(filterKeys[filter])}</span>
 				</button>
 			))
 		}
@@ -56,6 +69,8 @@ const filters: ProjectFilter[] = ["Todos", "Web", "Móvil"];
 								<img
 									src={project.cover.src}
 									alt={project.cover.alt}
+									data-i18n-attrs
+									data-i18n-attr-alt={project.cover.altKey}
 									loading="lazy"
 									decoding="async"
 								/>
@@ -64,6 +79,8 @@ const filters: ProjectFilter[] = ["Todos", "Web", "Móvil"];
 									class={styles.emptyProjectMedia}
 									role="img"
 									aria-label={project.cover.alt}
+									data-i18n-attrs
+									data-i18n-attr-aria-label={project.cover.altKey}
 								>
 									<span aria-hidden="true">▧</span>
 									<small>{project.cover.label}</small>
@@ -74,15 +91,17 @@ const filters: ProjectFilter[] = ["Todos", "Web", "Móvil"];
 
 					<div class={styles.cardContent}>
 						<div class={styles.cardHeading}>
-							<h3>{project.title}</h3>
+							<h3 data-i18n={project.titleKey}>{project.title}</h3>
 							<span class={styles.statusLight} aria-hidden="true" />
-							<span class={styles.category}>{project.category}</span>
+							<span class={styles.category} data-i18n={getProjectCategoryKey(project.category)}>
+								{translate(getProjectCategoryKey(project.category))}
+							</span>
 						</div>
 
-						<p>{project.summary}</p>
+						<p data-i18n={project.summaryKey}>{project.summary}</p>
 
 						<a class={styles.projectButton} href={getProjectHref(project)}>
-							<span>Ver proyecto</span>
+							<span data-i18n="projects.view">{translate("projects.view")}</span>
 							<span aria-hidden="true">▶</span>
 						</a>
 					</div>
@@ -90,8 +109,8 @@ const filters: ProjectFilter[] = ["Todos", "Web", "Móvil"];
 			))
 		}
 
-		<p class={styles.emptyState} data-project-empty hidden>
-			No hay proyectos en esta categoría todavía.
+		<p class={styles.emptyState} data-project-empty data-i18n="projects.empty" hidden>
+			{translate("projects.empty")}
 		</p>
 	</div>
 </div>

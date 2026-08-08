@@ -1,3 +1,5 @@
+import { translate, type TranslationKey } from "../i18n/translations";
+
 export type ProjectCategory = "Web" | "Móvil";
 
 export type ProjectMedia =
@@ -5,15 +7,20 @@ export type ProjectMedia =
 			kind: "image";
 			src: string;
 			alt: string;
+			altKey: TranslationKey;
 			filename: string;
 			caption?: string;
+			captionKey?: TranslationKey;
 	  }
 	| {
 			kind: "placeholder";
 			label: string;
+			labelKey?: TranslationKey;
 			alt: string;
+			altKey: TranslationKey;
 			filename: string;
 			caption?: string;
+			captionKey?: TranslationKey;
 	  };
 
 export interface ProjectTechnology {
@@ -30,67 +37,87 @@ export interface Project {
 	id: number;
 	slug: string;
 	title: string;
+	titleKey: TranslationKey;
+	metaTitleKey: TranslationKey;
 	windowTitle: string;
 	summary: string;
+	summaryKey: TranslationKey;
+	dialogLabelKey: TranslationKey;
 	category: ProjectCategory;
 	cover: ProjectMedia;
 	gallery: ProjectMedia[];
 	technologies: ProjectTechnology[];
 	description: string[];
+	descriptionKeys: TranslationKey[];
 	features: string[];
+	featureKeys: TranslationKey[];
 	links?: ProjectLinks;
 }
 
 const gastoCover: ProjectMedia = {
 	kind: "image",
 	src: "/projects/gasto/cover.webp",
-	alt: "Pantalla de inicio de sesión de Gasto mostrada en un teléfono sobre un escritorio",
+	alt: translate("project.gasto.cover.alt"),
+	altKey: "project.gasto.cover.alt",
 	filename: "GASTO_COVER.WEBP",
-	caption: "Portada de Gasto · Inicio de sesión",
+	caption: translate("project.gasto.cover.caption"),
+	captionKey: "project.gasto.cover.caption",
 };
 
 const gastoGallery: ProjectMedia[] = [
 	{
 		kind: "image",
 		src: "/projects/gasto/gallery/01-dashboard.webp",
-		alt: "Dashboard de Gasto con balance total, ingresos, gastos, categorías y movimientos recientes",
+		alt: translate("project.gasto.gallery.1.alt"),
+		altKey: "project.gasto.gallery.1.alt",
 		filename: "01_DASHBOARD.WEBP",
-		caption: "Dashboard principal con balance y resumen de actividad",
+		caption: translate("project.gasto.gallery.1.caption"),
+		captionKey: "project.gasto.gallery.1.caption",
 	},
 	{
 		kind: "image",
 		src: "/projects/gasto/gallery/02-movimientos.webp",
-		alt: "Historial de movimientos de Gasto organizado por fecha con filtros de periodo",
+		alt: translate("project.gasto.gallery.2.alt"),
+		altKey: "project.gasto.gallery.2.alt",
 		filename: "02_MOVIMIENTOS.WEBP",
-		caption: "Historial de ingresos y gastos con filtros temporales",
+		caption: translate("project.gasto.gallery.2.caption"),
+		captionKey: "project.gasto.gallery.2.caption",
 	},
 	{
 		kind: "image",
 		src: "/projects/gasto/gallery/03-nuevo_movimiento.webp",
-		alt: "Formulario de Gasto para registrar un movimiento con monto, tipo, categoría, descripción y fecha",
+		alt: translate("project.gasto.gallery.3.alt"),
+		altKey: "project.gasto.gallery.3.alt",
 		filename: "03_NUEVO_MOVIMIENTO.WEBP",
-		caption: "Registro de un nuevo ingreso o gasto",
+		caption: translate("project.gasto.gallery.3.caption"),
+		captionKey: "project.gasto.gallery.3.caption",
 	},
 	{
 		kind: "image",
 		src: "/projects/gasto/gallery/04-reportes.webp",
-		alt: "Pantalla de reportes de Gasto con comparativa de ingresos y gastos y gráfica mensual",
+		alt: translate("project.gasto.gallery.4.alt"),
+		altKey: "project.gasto.gallery.4.alt",
 		filename: "04_REPORTES.WEBP",
-		caption: "Reportes visuales y comparativa mensual de finanzas",
+		caption: translate("project.gasto.gallery.4.caption"),
+		captionKey: "project.gasto.gallery.4.caption",
 	},
 	{
 		kind: "image",
 		src: "/projects/gasto/gallery/05-categorias.webp",
-		alt: "Pantalla de ajustes de Gasto con categorías de ingresos y gastos editables",
+		alt: translate("project.gasto.gallery.5.alt"),
+		altKey: "project.gasto.gallery.5.alt",
 		filename: "05_CATEGORIAS.WEBP",
-		caption: "Administración de categorías personalizadas",
+		caption: translate("project.gasto.gallery.5.caption"),
+		captionKey: "project.gasto.gallery.5.caption",
 	},
 	{
 		kind: "image",
 		src: "/projects/gasto/gallery/06-nueva_categoria.webp",
-		alt: "Formulario de Gasto para crear una categoría seleccionando icono y color",
+		alt: translate("project.gasto.gallery.6.alt"),
+		altKey: "project.gasto.gallery.6.alt",
 		filename: "06_NUEVA_CATEGORIA.WEBP",
-		caption: "Creación de categorías con icono y color personalizados",
+		caption: translate("project.gasto.gallery.6.caption"),
+		captionKey: "project.gasto.gallery.6.caption",
 	},
 ];
 
@@ -98,10 +125,13 @@ export const projects: Project[] = [
 	{
 		id: 1,
 		slug: "gasto",
-		title: "App de Finanzas personales",
+		title: translate("project.gasto.title"),
+		titleKey: "project.gasto.title",
+		metaTitleKey: "meta.gasto.title",
 		windowTitle: "Gasto.exe",
-		summary:
-			"Aplicación multiplataforma de finanzas personales con funcionamiento offline y sincronización automática.",
+		summary: translate("project.gasto.summary"),
+		summaryKey: "project.gasto.summary",
+		dialogLabelKey: "project.gasto.dialogLabel",
 		category: "Móvil",
 		cover: gastoCover,
 		gallery: gastoGallery,
@@ -114,17 +144,30 @@ export const projects: Project[] = [
 			{ name: "EAS Build", icon: "/stack_icons/expo.svg" },
 		],
 		description: [
-			"Gasto es una aplicación multiplataforma de finanzas personales diseñada para registrar ingresos y gastos, organizar los movimientos mediante categorías personalizadas y consultar el estado del dinero desde un dashboard claro.",
-			"Su arquitectura offline-first mantiene la información disponible localmente con SQLite cuando no hay conexión. Al recuperar la red, la aplicación sincroniza los cambios con Supabase y resuelve los conflictos de forma determinista para ofrecer una experiencia consistente en Android, iOS y web.",
+			translate("project.gasto.description.1"),
+			translate("project.gasto.description.2"),
+		],
+		descriptionKeys: [
+			"project.gasto.description.1",
+			"project.gasto.description.2",
 		],
 		features: [
-			"Registro e inicio de sesión mediante Supabase Auth.",
-			"Gestión de ingresos, gastos y categorías personalizadas.",
-			"Dashboard con balance, actividad reciente y resumen mensual.",
-			"Reportes y gráficas para visualizar la distribución de los gastos.",
-			"Persistencia local con Expo SQLite para trabajar sin conexión.",
-			"Sincronización automática con resolución determinista de conflictos.",
-			"Soporte para Android, iOS y web mediante Expo Router.",
+			translate("project.gasto.feature.1"),
+			translate("project.gasto.feature.2"),
+			translate("project.gasto.feature.3"),
+			translate("project.gasto.feature.4"),
+			translate("project.gasto.feature.5"),
+			translate("project.gasto.feature.6"),
+			translate("project.gasto.feature.7"),
+		],
+		featureKeys: [
+			"project.gasto.feature.1",
+			"project.gasto.feature.2",
+			"project.gasto.feature.3",
+			"project.gasto.feature.4",
+			"project.gasto.feature.5",
+			"project.gasto.feature.6",
+			"project.gasto.feature.7",
 		],
 		links: {
 			repository: "https://github.com/Damianx64/Gasto",
@@ -134,3 +177,8 @@ export const projects: Project[] = [
 
 export const getProjectHref = (project: Pick<Project, "slug">) =>
 	`/proyectos/${project.slug}`;
+
+export const getProjectCategoryKey = (
+	category: ProjectCategory,
+): TranslationKey =>
+	category === "Móvil" ? "projects.filter.mobile" : "projects.filter.web";

@@ -1,5 +1,6 @@
 ---
 import "@fontsource-variable/pixelify-sans";
+import { translate } from "../../i18n/translations";
 ---
 
 <header class="site-header" data-reveal="header">
@@ -13,11 +14,19 @@ import "@fontsource-variable/pixelify-sans";
 	</div>
 
 	<div class="header-content">
-		<a class="brand" href="#inicio" aria-label="Ir al inicio">
+		<a
+			class="brand"
+			href="#inicio"
+			aria-label={translate("header.brandHome")}
+			data-i18n-attrs
+			data-i18n-attr-aria-label="header.brandHome"
+		>
 			<img
 				class="brand-icon"
 				src="/images/icono_header.webp"
-				alt="Computadora retro con un símbolo de código en la pantalla"
+				alt={translate("header.brandIconAlt")}
+				data-i18n-attrs
+				data-i18n-attr-alt="header.brandIconAlt"
 				width="112"
 				height="112"
 			/>
@@ -37,10 +46,16 @@ import "@fontsource-variable/pixelify-sans";
 			aria-controls="primary-navigation"
 		>
 			<span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-			<span>Menú</span>
+			<span data-i18n="header.menu">{translate("header.menu")}</span>
 		</button>
 
-		<nav class="main-nav" id="primary-navigation" aria-label="Navegación principal">
+		<nav
+			class="main-nav"
+			id="primary-navigation"
+			aria-label={translate("header.navigation")}
+			data-i18n-attrs
+			data-i18n-attr-aria-label="header.navigation"
+		>
 			<a class="nav-link is-active" href="#inicio" aria-current="page">
 				<img
 					class="nav-icon"
@@ -49,7 +64,7 @@ import "@fontsource-variable/pixelify-sans";
 					loading="lazy"
 					decoding="async"
 				/>
-				<span>Inicio</span>
+				<span data-i18n="header.home">{translate("header.home")}</span>
 			</a>
 
 			<a class="nav-link" href="#proyectos">
@@ -60,7 +75,7 @@ import "@fontsource-variable/pixelify-sans";
 					loading="lazy"
 					decoding="async"
 				/>
-				<span>Proyectos</span>
+				<span data-i18n="header.projects">{translate("header.projects")}</span>
 			</a>
 
 			<a class="nav-link" href="#stack">
@@ -71,7 +86,7 @@ import "@fontsource-variable/pixelify-sans";
 					loading="lazy"
 					decoding="async"
 				/>
-				<span>Tecnologías</span>
+				<span data-i18n="header.technologies">{translate("header.technologies")}</span>
 			</a>
 
 			<a class="nav-link" href="#sobre-mi">
@@ -82,7 +97,7 @@ import "@fontsource-variable/pixelify-sans";
 					loading="lazy"
 					decoding="async"
 				/>
-				<span>Sobre mí</span>
+				<span data-i18n="header.about">{translate("header.about")}</span>
 			</a>
 
 			<a class="nav-link" href="#contacto">
@@ -93,8 +108,27 @@ import "@fontsource-variable/pixelify-sans";
 					loading="lazy"
 					decoding="async"
 				/>
-				<span>Contacto</span>
+				<span data-i18n="header.contact">{translate("header.contact")}</span>
 			</a>
+
+			<button
+				class="language-toggle"
+				type="button"
+				aria-label={translate("header.switchToEnglish")}
+				title={translate("header.switchToEnglish")}
+				data-language-toggle
+			>
+				<img
+					class="language-toggle-icon"
+					src="/images/USA.webp"
+					alt=""
+					width="32"
+					height="32"
+					decoding="async"
+					data-language-icon
+				/>
+				<span data-language-label>EN</span>
+			</button>
 		</nav>
 	</div>
 </header>
@@ -104,6 +138,7 @@ import "@fontsource-variable/pixelify-sans";
 	const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
 	const mainNav = document.querySelector<HTMLElement>(".main-nav");
 	const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".nav-link"));
+	const languageToggle = document.querySelector<HTMLButtonElement>("[data-language-toggle]");
 	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 	const mobileNavigation = window.matchMedia("(max-width: 700px)");
 	const supportsSectionObserver = "IntersectionObserver" in window;
@@ -300,6 +335,17 @@ import "@fontsource-variable/pixelify-sans";
 		menuToggle.setAttribute("aria-expanded", String(isOpen));
 	});
 
+	languageToggle?.addEventListener("click", () => {
+		const currentLanguage = document.documentElement.lang === "en" ? "en" : "es";
+		const nextLanguage = currentLanguage === "es" ? "en" : "es";
+
+		window.dispatchEvent(
+			new CustomEvent("portfolio:language-change", {
+				detail: { language: nextLanguage },
+			}),
+		);
+	});
+
 	document.addEventListener("pointerdown", (event) => {
 		if (mainNav?.classList.contains("is-open") && !header?.contains(event.target as Node)) {
 			closeMenu();
@@ -494,7 +540,7 @@ import "@fontsource-variable/pixelify-sans";
 		display: flex;
 		align-items: stretch;
 		justify-content: flex-end;
-		gap: clamp(8px, 1.5vw, 30px);
+		gap: clamp(8px, 1.5vw, 5px);
 	}
 
 	.menu-toggle {
@@ -535,6 +581,50 @@ import "@fontsource-variable/pixelify-sans";
 	}
 
 	.nav-icon {
+		width: 27px;
+		height: 27px;
+		flex: 0 0 auto;
+		object-fit: contain;
+		image-rendering: pixelated;
+		filter: drop-shadow(1px 1px 0 rgb(91 83 65 / 70%));
+	}
+
+	.language-toggle {
+		display: inline-flex;
+		min-height: 43.74px;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		padding: 6px 6px 6px 11px;
+		border: 3px outset #d8c69f;
+		background: #d5c39e;
+		box-shadow: 2px 2px 0 #0a1915;
+		color: var(--ink);
+		font: inherit;
+		font-size: clamp(1.05rem, 1.25vw, 1.35rem);
+		font-weight: 700;
+		line-height: 1;
+		cursor: pointer;
+		transition: color 120ms ease, transform 120ms ease;
+	}
+
+	.language-toggle:hover {
+		color: #7a301f;
+		transform: translateY(-2px);
+	}
+
+	.language-toggle:active {
+		border-style: inset;
+		box-shadow: none;
+		transform: translateY(0);
+	}
+
+	.language-toggle:focus-visible {
+		outline: 3px dashed #7a301f;
+		outline-offset: 3px;
+	}
+
+	.language-toggle-icon {
 		width: 27px;
 		height: 27px;
 		flex: 0 0 auto;
@@ -597,6 +687,18 @@ import "@fontsource-variable/pixelify-sans";
 			width: 23px;
 			height: 23px;
 		}
+
+		.language-toggle {
+			min-height: 38px;
+			gap: 7px;
+			padding: 5px 5px 5px 9px;
+			font-size: clamp(1rem, 1.08vw, 1.2rem);
+		}
+
+		.language-toggle-icon {
+			width: 23px;
+			height: 23px;
+		}
 	}
 
 	@media (max-width: 1180px) {
@@ -609,6 +711,30 @@ import "@fontsource-variable/pixelify-sans";
 		.main-nav {
 			width: 100%;
 			justify-content: center;
+		}
+	}
+
+	@media (min-width: 701px) and (max-width: 820px) {
+		.main-nav { gap: 4px; }
+
+		.nav-link {
+			min-height: 38px;
+			gap: 6px;
+			padding: 5px 7px;
+			font-size: 1rem;
+		}
+
+		.language-toggle {
+			min-height: 38px;
+			gap: 6px;
+			padding: 5px 5px 5px 7px;
+			font-size: 1rem;
+		}
+
+		.nav-icon,
+		.language-toggle-icon {
+			width: 23px;
+			height: 23px;
 		}
 	}
 
@@ -706,6 +832,17 @@ import "@fontsource-variable/pixelify-sans";
 		}
 
 		.nav-icon { width: 23px; height: 23px; }
+
+		.language-toggle {
+			width: 100%;
+			min-height: 37.26px;
+			justify-content: flex-start;
+			gap: 7px;
+			padding: 5.67px 5.67px 5.67px 9px;
+			font-size: 1rem;
+		}
+
+		.language-toggle-icon { width: 23px; height: 23px; }
 	}
 
 	@media (max-width: 390px) {
@@ -726,6 +863,7 @@ import "@fontsource-variable/pixelify-sans";
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.nav-link { transition: none; }
+		.nav-link,
+		.language-toggle { transition: none; }
 	}
 </style>

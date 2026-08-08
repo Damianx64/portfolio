@@ -5,6 +5,7 @@ import {
 	type Project,
 	type ProjectMedia,
 } from "../../data/projects";
+import { translate } from "../../i18n/translations";
 import styles from "./ProjectDetail.module.css";
 
 interface Props {
@@ -17,10 +18,13 @@ const { project, previousProject, nextProject } = Astro.props;
 
 const fallbackMedia: ProjectMedia = {
 	kind: "placeholder",
-	label: "CAPTURA PENDIENTE",
-	alt: `Espacio reservado para una captura de ${project.title}`,
+	label: translate("projectDetail.fallbackLabel"),
+	labelKey: "projectDetail.fallbackLabel",
+	alt: translate("projectDetail.fallbackAlt"),
+	altKey: "projectDetail.fallbackAlt",
 	filename: "CAPTURA_01.PNG",
-	caption: "Captura pendiente de agregar",
+	caption: translate("projectDetail.pendingCapture"),
+	captionKey: "projectDetail.pendingCapture",
 };
 
 const galleryMedia = project.gallery.length > 0 ? project.gallery : [fallbackMedia];
@@ -37,14 +41,14 @@ const titleId = `project-${project.slug}-title`;
 	<header class={styles.projectChrome} data-reveal="header">
 		<a class={styles.backButton} href="/#proyectos">
 			<span aria-hidden="true">◀</span>
-			<span>Volver a proyectos</span>
+			<span data-i18n="projectDetail.back">{translate("projectDetail.back")}</span>
 		</a>
 
 		<div class={styles.windowIdentity}>
 			<span class={styles.windowIcon} aria-hidden="true">▧</span>
 			<h1 id={titleId}>
 				<span>{project.windowTitle}</span>
-				<small>{project.title}</small>
+				<small data-i18n={project.titleKey}>{project.title}</small>
 			</h1>
 		</div>
 
@@ -63,14 +67,19 @@ const titleId = `project-${project.slug}-title`;
 			<header class={styles.sectionHeading} data-reveal>
 				<span class={styles.sectionNumber} aria-hidden="true">01</span>
 				<div>
-					<p>VISOR_DE_IMÁGENES.EXE</p>
-					<h2 id={`${project.slug}-gallery-title`}>Galería del proyecto</h2>
+					<p data-i18n="projectDetail.viewer">{translate("projectDetail.viewer")}</p>
+					<h2 id={`${project.slug}-gallery-title`} data-i18n="projectDetail.gallery">
+						{translate("projectDetail.gallery")}
+					</h2>
 				</div>
 			</header>
 
 			<div
 				class={styles.galleryWindow}
 				data-project-gallery
+				data-i18n-attrs
+				data-i18n-attr-data-enlarge-label="projectDetail.enlarge"
+				data-i18n-attr-data-show-label="projectDetail.showCapture"
 				data-reveal
 				style="--reveal-delay: 90ms"
 			>
@@ -88,7 +97,9 @@ const titleId = `project-${project.slug}-title`;
 							type="button"
 							class={styles.iconButton}
 							data-gallery-direction="-1"
-							aria-label="Mostrar captura anterior"
+							aria-label={translate("projectDetail.previousCapture")}
+							data-i18n-attrs
+							data-i18n-attr-aria-label="projectDetail.previousCapture"
 						>
 							◀
 						</button>
@@ -96,7 +107,9 @@ const titleId = `project-${project.slug}-title`;
 							type="button"
 							class={styles.iconButton}
 							data-gallery-direction="1"
-							aria-label="Mostrar captura siguiente"
+							aria-label={translate("projectDetail.nextCapture")}
+							data-i18n-attrs
+							data-i18n-attr-aria-label="projectDetail.nextCapture"
 						>
 							▶
 						</button>
@@ -113,6 +126,8 @@ const titleId = `project-${project.slug}-title`;
 						data-gallery-image
 						src={initialMedia.kind === "image" ? initialMedia.src : undefined}
 						alt={initialMedia.alt}
+						data-i18n-attrs
+						data-i18n-attr-alt={initialMedia.altKey}
 						hidden={initialMedia.kind !== "image"}
 						decoding="async"
 					/>
@@ -122,27 +137,41 @@ const titleId = `project-${project.slug}-title`;
 						hidden={initialMedia.kind === "image"}
 						role="img"
 						aria-label={initialMedia.alt}
+						data-i18n-attrs
+						data-i18n-attr-aria-label={initialMedia.altKey}
 					>
 						<span class={styles.placeholderIcon} aria-hidden="true">▧</span>
-						<strong data-gallery-placeholder-label>
+						<strong
+							data-gallery-placeholder-label
+							data-i18n={initialMedia.kind === "placeholder" ? initialMedia.labelKey : undefined}
+						>
 							{initialMedia.kind === "placeholder" ? initialMedia.label : ""}
 						</strong>
-						<small>Reemplaza este espacio desde el catálogo del proyecto</small>
+						<small data-i18n="projectDetail.replacePlaceholder">
+							{translate("projectDetail.replacePlaceholder")}
+						</small>
 					</span>
 					<span class={styles.zoomHint}>
 						<span aria-hidden="true">⌕</span>
-						Ampliar
+						<span data-i18n="projectDetail.enlarge">{translate("projectDetail.enlarge")}</span>
 					</span>
 				</button>
 
-				<p class={styles.mediaCaption} data-gallery-caption aria-live="polite">
+				<p
+					class={styles.mediaCaption}
+					data-gallery-caption
+					data-i18n={initialMedia.captionKey ?? initialMedia.altKey}
+					aria-live="polite"
+				>
 					{initialMedia.caption ?? initialMedia.alt}
 				</p>
 
 				<div
 					class={styles.thumbnailRail}
 					role="group"
-					aria-label="Seleccionar captura del proyecto"
+					aria-label={translate("projectDetail.selectCapture")}
+					data-i18n-attrs
+					data-i18n-attr-aria-label="projectDetail.selectCapture"
 				>
 					{
 						galleryMedia.map((media, index) => (
@@ -153,9 +182,13 @@ const titleId = `project-${project.slug}-title`;
 								data-kind={media.kind}
 								data-src={media.kind === "image" ? media.src : ""}
 								data-alt={media.alt}
+								data-i18n-attrs
+								data-i18n-attr-data-alt={media.altKey}
 								data-filename={media.filename}
 								data-caption={media.caption ?? media.alt}
+								data-i18n-attr-data-caption={media.captionKey ?? media.altKey}
 								data-label={media.kind === "placeholder" ? media.label : ""}
+								data-i18n-attr-data-label={media.kind === "placeholder" ? media.labelKey : undefined}
 								aria-label={`Mostrar ${media.filename}`}
 								aria-pressed={index === 0}
 							>
@@ -179,7 +212,9 @@ const titleId = `project-${project.slug}-title`;
 				<dialog
 					class={styles.galleryDialog}
 					data-gallery-dialog
-					aria-label={`Vista ampliada de la galería de ${project.title}`}
+					aria-label={translate(project.dialogLabelKey)}
+					data-i18n-attrs
+					data-i18n-attr-aria-label={project.dialogLabelKey}
 				>
 					<div class={styles.dialogTitlebar}>
 						<div class={styles.fileIdentity}>
@@ -190,7 +225,9 @@ const titleId = `project-${project.slug}-title`;
 							type="button"
 							class={styles.dialogClose}
 							data-gallery-close
-							aria-label="Cerrar vista ampliada"
+							aria-label={translate("projectDetail.closeExpanded")}
+							data-i18n-attrs
+							data-i18n-attr-aria-label="projectDetail.closeExpanded"
 						>
 							<span aria-hidden="true">×</span>
 						</button>
@@ -201,7 +238,9 @@ const titleId = `project-${project.slug}-title`;
 							type="button"
 							class:list={[styles.iconButton, styles.dialogArrow]}
 							data-gallery-direction="-1"
-							aria-label="Mostrar captura anterior"
+							aria-label={translate("projectDetail.previousCapture")}
+							data-i18n-attrs
+							data-i18n-attr-aria-label="projectDetail.previousCapture"
 						>
 							◀
 						</button>
@@ -212,6 +251,8 @@ const titleId = `project-${project.slug}-title`;
 									data-gallery-image
 									src={initialMedia.kind === "image" ? initialMedia.src : undefined}
 									alt={initialMedia.alt}
+									data-i18n-attrs
+									data-i18n-attr-alt={initialMedia.altKey}
 									hidden={initialMedia.kind !== "image"}
 								/>
 								<span
@@ -220,12 +261,19 @@ const titleId = `project-${project.slug}-title`;
 									hidden={initialMedia.kind === "image"}
 									role="img"
 									aria-label={initialMedia.alt}
+									data-i18n-attrs
+									data-i18n-attr-aria-label={initialMedia.altKey}
 								>
 									<span class={styles.placeholderIcon} aria-hidden="true">▧</span>
-									<strong data-gallery-placeholder-label>
+									<strong
+										data-gallery-placeholder-label
+										data-i18n={initialMedia.kind === "placeholder" ? initialMedia.labelKey : undefined}
+									>
 										{initialMedia.kind === "placeholder" ? initialMedia.label : ""}
 									</strong>
-									<small>Captura pendiente de agregar</small>
+									<small data-i18n="projectDetail.pendingCapture">
+										{translate("projectDetail.pendingCapture")}
+									</small>
 								</span>
 							</div>
 							<figcaption data-gallery-caption>
@@ -237,14 +285,16 @@ const titleId = `project-${project.slug}-title`;
 							type="button"
 							class:list={[styles.iconButton, styles.dialogArrow]}
 							data-gallery-direction="1"
-							aria-label="Mostrar captura siguiente"
+							aria-label={translate("projectDetail.nextCapture")}
+							data-i18n-attrs
+							data-i18n-attr-aria-label="projectDetail.nextCapture"
 						>
 							▶
 						</button>
 					</div>
 
 					<div class={styles.dialogStatus}>
-						<span>ARCHIVO ACTUAL</span>
+						<span data-i18n="projectDetail.currentFile">{translate("projectDetail.currentFile")}</span>
 						<strong data-gallery-counter>
 							01 / {String(galleryMedia.length).padStart(2, "0")}
 						</strong>
@@ -261,7 +311,9 @@ const titleId = `project-${project.slug}-title`;
 				<span class={styles.sectionNumber} aria-hidden="true">02</span>
 				<div>
 					<p>STACK.INI</p>
-					<h2 id={`${project.slug}-stack-title`}>Tecnologías utilizadas</h2>
+					<h2 id={`${project.slug}-stack-title`} data-i18n="projectDetail.technologies">
+						{translate("projectDetail.technologies")}
+					</h2>
 				</div>
 			</header>
 
@@ -282,8 +334,12 @@ const titleId = `project-${project.slug}-title`;
 						<div class={styles.stackEmpty}>
 							<span aria-hidden="true">?</span>
 							<div>
-								<strong>STACK PENDIENTE</strong>
-								<p>Las tecnologías se documentarán al completar la ficha de Gasto.</p>
+								<strong data-i18n="projectDetail.stackPending">
+									{translate("projectDetail.stackPending")}
+								</strong>
+								<p data-i18n="projectDetail.stackPendingDescription">
+									{translate("projectDetail.stackPendingDescription")}
+								</p>
 							</div>
 						</div>
 					)
@@ -299,19 +355,23 @@ const titleId = `project-${project.slug}-title`;
 				<span class={styles.sectionNumber} aria-hidden="true">03</span>
 				<div>
 					<p>README.TXT</p>
-					<h2 id={`${project.slug}-about-title`}>Sobre el proyecto</h2>
+					<h2 id={`${project.slug}-about-title`} data-i18n="projectDetail.about">
+						{translate("projectDetail.about")}
+					</h2>
 				</div>
 			</header>
 
 			<div class={styles.descriptionWindow} data-reveal style="--reveal-delay: 90ms">
 				<div class={styles.descriptionToolbar} aria-hidden="true">
-					<span>Archivo</span>
-					<span>Edición</span>
-					<span>Ver</span>
-					<span>Ayuda</span>
+					<span data-i18n="projectDetail.file">{translate("projectDetail.file")}</span>
+					<span data-i18n="projectDetail.edit">{translate("projectDetail.edit")}</span>
+					<span data-i18n="projectDetail.view">{translate("projectDetail.view")}</span>
+					<span data-i18n="projectDetail.help">{translate("projectDetail.help")}</span>
 				</div>
 				<div class={styles.descriptionCopy}>
-					{description.map((paragraph) => <p>{paragraph}</p>)}
+					{description.map((paragraph, index) => (
+						<p data-i18n={project.descriptionKeys[index]}>{paragraph}</p>
+					))}
 					<span class={styles.textCursor} aria-hidden="true"></span>
 				</div>
 			</div>
@@ -324,8 +384,12 @@ const titleId = `project-${project.slug}-title`;
 			<header class={styles.sectionHeading} data-reveal>
 				<span class={styles.sectionNumber} aria-hidden="true">04</span>
 				<div>
-					<p>PROPIEDADES_DEL_SISTEMA.CPL</p>
-					<h2 id={`${project.slug}-details-title`}>Características</h2>
+					<p data-i18n="projectDetail.systemProperties">
+						{translate("projectDetail.systemProperties")}
+					</p>
+					<h2 id={`${project.slug}-details-title`} data-i18n="projectDetail.features">
+						{translate("projectDetail.features")}
+					</h2>
 				</div>
 			</header>
 
@@ -333,14 +397,16 @@ const titleId = `project-${project.slug}-title`;
 				<section class={styles.featuresPanel} aria-labelledby={`${project.slug}-features-title`}>
 					<div class={styles.panelTitlebar}>
 						<span aria-hidden="true">☑</span>
-						<h3 id={`${project.slug}-features-title`}>Funciones</h3>
+						<h3 id={`${project.slug}-features-title`} data-i18n="projectDetail.functions">
+							{translate("projectDetail.functions")}
+						</h3>
 					</div>
 					<ul class={styles.featureList}>
 						{
 							project.features.map((feature, index) => (
 								<li>
 									<span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-									<p>{feature}</p>
+									<p data-i18n={project.featureKeys[index]}>{feature}</p>
 								</li>
 							))
 						}
@@ -352,20 +418,22 @@ const titleId = `project-${project.slug}-title`;
 				hasLinks && (
 					<div
 						class={styles.projectLinks}
-						aria-label="Enlaces del proyecto"
+						aria-label={translate("projectDetail.links")}
+						data-i18n-attrs
+						data-i18n-attr-aria-label="projectDetail.links"
 						data-reveal
 						style="--reveal-delay: 120ms"
 					>
 						{demoUrl && (
 							<a href={demoUrl} target="_blank" rel="noreferrer">
 								<span aria-hidden="true">▶</span>
-								Ver demo
+								<span data-i18n="projectDetail.demo">{translate("projectDetail.demo")}</span>
 							</a>
 						)}
 						{repositoryUrl && (
 							<a href={repositoryUrl} target="_blank" rel="noreferrer">
 								<span aria-hidden="true">⌘</span>
-								Ver repositorio
+								<span data-i18n="projectDetail.repository">{translate("projectDetail.repository")}</span>
 							</a>
 						)}
 					</div>
@@ -375,14 +443,18 @@ const titleId = `project-${project.slug}-title`;
 
 		<nav
 			class={styles.projectNavigation}
-			aria-label="Navegación entre proyectos"
+			aria-label={translate("projectDetail.navigation")}
+			data-i18n-attrs
+			data-i18n-attr-aria-label="projectDetail.navigation"
 			data-reveal
 		>
 			{
 				previousProject ? (
 					<a class={styles.adjacentProject} href={getProjectHref(previousProject)}>
 						<span aria-hidden="true">◀</span>
-						<small>Proyecto anterior</small>
+						<small data-i18n="projectDetail.previousProject">
+							{translate("projectDetail.previousProject")}
+						</small>
 						<strong>{previousProject.windowTitle}</strong>
 					</a>
 				) : (
@@ -392,13 +464,15 @@ const titleId = `project-${project.slug}-title`;
 
 			<a class={styles.allProjectsButton} href="/#proyectos">
 				<span aria-hidden="true">▦</span>
-				Volver a proyectos
+				<span data-i18n="projectDetail.back">{translate("projectDetail.back")}</span>
 			</a>
 
 			{
 				nextProject ? (
 					<a class:list={[styles.adjacentProject, styles.nextProject]} href={getProjectHref(nextProject)}>
-						<small>Proyecto siguiente</small>
+						<small data-i18n="projectDetail.nextProject">
+							{translate("projectDetail.nextProject")}
+						</small>
 						<strong>{nextProject.windowTitle}</strong>
 						<span aria-hidden="true">▶</span>
 					</a>
@@ -501,6 +575,9 @@ const titleId = `project-${project.slug}-title`;
 
 			thumbnails.forEach((thumbnail, index) => {
 				thumbnail.setAttribute("aria-pressed", String(index === currentIndex));
+				const showLabel = gallery.dataset.showLabel ?? "Mostrar";
+				const filename = thumbnail.dataset.filename ?? "CAPTURA.PNG";
+				thumbnail.setAttribute("aria-label", `${showLabel} ${filename}`);
 			});
 
 			directionButtons.forEach((button) => {
@@ -510,7 +587,8 @@ const titleId = `project-${project.slug}-title`;
 					(direction > 0 && currentIndex === thumbnails.length - 1);
 			});
 
-			openButton?.setAttribute("aria-label", `Ampliar ${media.filename}`);
+			const enlargeLabel = gallery.dataset.enlargeLabel ?? "Ampliar";
+			openButton?.setAttribute("aria-label", `${enlargeLabel} ${media.filename}`);
 		};
 
 		const moveGallery = (direction: number) => {
@@ -574,6 +652,10 @@ const titleId = `project-${project.slug}-title`;
 
 			event.preventDefault();
 			moveGallery(event.key === "ArrowLeft" ? -1 : 1);
+		});
+
+		window.addEventListener("portfolio:translations-applied", () => {
+			updateGallery(currentIndex);
 		});
 
 		updateGallery(0);

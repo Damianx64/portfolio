@@ -1,3 +1,7 @@
+---
+import { translate } from "../../i18n/translations";
+---
+
 <div
 	class="code-terminal"
 	data-terminal
@@ -13,20 +17,17 @@
 		<span class="code-terminal__title">damian@portfolio:~</span>
 	</div>
 
-	<p class="sr-only">
-		Terminal. Comando npm create astro arroba latest. Proyecto creado en portfolio,
-		dependencias instaladas y repositorio Git inicializado. Comando cd portfolio.
-		Comandos git add punto y git commit para iniciar portfolio. Comando npm run dev.
-		Servidor local disponible en localhost puerto 4321. Listo para programar.
+	<p class="sr-only" data-i18n="terminal.accessible">
+		{translate("terminal.accessible")}
 	</p>
 
 	<pre class="code-terminal__screen" aria-hidden="true"><code><span class="terminal-line" data-terminal-line="typing"><span class="terminal-prompt">$</span> <span data-terminal-text>npm create astro@latest</span><span class="terminal-caret"></span></span>
-<span class="terminal-line terminal-line--success" data-terminal-line="reveal">✔ Proyecto creado en ./portfolio</span><span class="terminal-line terminal-line--success" data-terminal-line="reveal">✔ Dependencias instaladas</span><span class="terminal-line terminal-line--success" data-terminal-line="reveal">✔ Repositorio Git inicializado</span>
+<span class="terminal-line terminal-line--success" data-terminal-line="reveal" data-i18n="terminal.created">{translate("terminal.created")}</span><span class="terminal-line terminal-line--success" data-terminal-line="reveal" data-i18n="terminal.dependencies">{translate("terminal.dependencies")}</span><span class="terminal-line terminal-line--success" data-terminal-line="reveal" data-i18n="terminal.git">{translate("terminal.git")}</span>
 <span class="terminal-line" data-terminal-line="typing"><span class="terminal-prompt">$</span> <span data-terminal-text>cd portfolio</span><span class="terminal-caret"></span></span>
-<span class="terminal-line" data-terminal-line="typing"><span class="terminal-prompt">$</span> <span data-terminal-text>git add .</span><span class="terminal-caret"></span></span><span class="terminal-line" data-terminal-line="typing"><span class="terminal-prompt">$</span> <span data-terminal-text>git commit -m "Iniciar portfolio"</span><span class="terminal-caret"></span></span>
+<span class="terminal-line" data-terminal-line="typing"><span class="terminal-prompt">$</span> <span data-terminal-text>git add .</span><span class="terminal-caret"></span></span><span class="terminal-line" data-terminal-line="typing"><span class="terminal-prompt">$</span> <span data-terminal-text data-i18n-attrs data-i18n-attr-data-full-text="terminal.commit">{translate("terminal.commit")}</span><span class="terminal-caret"></span></span>
 <span class="terminal-line" data-terminal-line="typing"><span class="terminal-prompt">$</span> <span data-terminal-text>npm run dev</span><span class="terminal-caret"></span></span>
 <span class="terminal-line terminal-line--accent" data-terminal-line="reveal">▶ Local: http://localhost:4321/</span>
-<span class="terminal-line terminal-line--success" data-terminal-line="reveal">✓ Listo para programar</span></code></pre>
+<span class="terminal-line terminal-line--success" data-terminal-line="reveal" data-i18n="terminal.ready">{translate("terminal.ready")}</span></code></pre>
 </div>
 
 <style>
@@ -236,12 +237,14 @@
 		if (terminal.dataset.terminalPlayed !== undefined) return;
 		terminal.dataset.terminalPlayed = "";
 		terminal.dataset.terminalAnimating = "";
+		terminal.removeAttribute("data-terminal-cancelled");
 
 		const lines = Array.from(
 			terminal.querySelectorAll<HTMLElement>("[data-terminal-line]"),
 		);
 
 		for (const line of lines) {
+			if (terminal.hasAttribute("data-terminal-cancelled")) return;
 			line.dataset.terminalActive = "";
 			line.style.opacity = "1";
 
@@ -251,6 +254,7 @@
 
 				if (text) {
 					for (const character of content) {
+						if (terminal.hasAttribute("data-terminal-cancelled")) return;
 						text.textContent += character;
 						await wait(25);
 					}
@@ -271,6 +275,7 @@
 	terminals.forEach((terminal) => {
 		if (terminal.dataset.terminalInitialized !== undefined) return;
 		terminal.dataset.terminalInitialized = "";
+		terminal.dataset.terminalLanguage = document.documentElement.lang;
 
 		terminal.querySelectorAll<HTMLElement>("[data-terminal-line]").forEach((line) => {
 			const text = line.querySelector<HTMLElement>("[data-terminal-text]");
@@ -300,5 +305,19 @@
 		);
 
 		observer.observe(terminal);
+	});
+
+	window.addEventListener("portfolio:translations-applied", (event) => {
+		if (!(event instanceof CustomEvent)) return;
+		const language = event.detail?.language;
+
+		terminals.forEach((terminal) => {
+			if (!language || terminal.dataset.terminalLanguage === language) return;
+
+			terminal.dataset.terminalLanguage = language;
+			terminal.dataset.terminalCancelled = "";
+			terminal.dataset.terminalPlayed = "";
+			showTerminal(terminal);
+		});
 	});
 </script>

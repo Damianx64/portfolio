@@ -1,5 +1,6 @@
 ---
 import styles from "./FrameworkCassette.module.css";
+import { translate, type TranslationKey } from "../../i18n/translations";
 
 // Componente interno reutilizado por la sección de tecnologías.
 type FrameworkCategory = "Frontend" | "Backend" | "Mobile";
@@ -11,6 +12,16 @@ interface Framework {
 }
 
 const filters: FrameworkCategory[] = ["Frontend", "Backend", "Mobile"];
+const filterLabelKeys: Record<FrameworkCategory, TranslationKey> = {
+	Frontend: "stack.frameworks.frontendLabel",
+	Backend: "stack.frameworks.backendLabel",
+	Mobile: "stack.frameworks.mobileLabel",
+};
+const filterTextKeys: Record<FrameworkCategory, TranslationKey> = {
+	Frontend: "stack.frameworks.filter.frontend",
+	Backend: "stack.frameworks.filter.backend",
+	Mobile: "stack.frameworks.filter.mobile",
+};
 const genericFrameworkIcon = "</>";
 const frameworks: Framework[] = [
 	{ name: "React", category: "Frontend", icon: "/stack_icons/react.svg" },
@@ -42,7 +53,9 @@ const frameworks: Framework[] = [
 					<p>02 /</p>
 					<h3 id="frameworks-title">Frameworks</h3>
 				</div>
-				<p>Aceleradores para crear software moderno y adaptable.</p>
+				<p data-i18n="stack.frameworks.description">
+					{translate("stack.frameworks.description")}
+				</p>
 			</div>
 
 			<div class={styles.mixStamp} aria-hidden="true">
@@ -89,7 +102,9 @@ const frameworks: Framework[] = [
 			{
 				filters.map((filter) => (
 					<ul
-						aria-label={`Frameworks de ${filter}`}
+						aria-label={translate(filterLabelKeys[filter])}
+						data-i18n-attrs
+						data-i18n-attr-aria-label={filterLabelKeys[filter]}
 						data-framework-list={filter}
 						hidden={filter !== "Frontend"}
 					>
@@ -116,7 +131,13 @@ const frameworks: Framework[] = [
 	<div class={styles.controlDeck}>
 		<span class={styles.deckMark} aria-hidden="true">▶</span>
 
-		<div class={styles.filterPanel} role="group" aria-label="Filtrar frameworks">
+		<div
+			class={styles.filterPanel}
+			role="group"
+			aria-label={translate("stack.frameworks.filterLabel")}
+			data-i18n-attrs
+			data-i18n-attr-aria-label="stack.frameworks.filterLabel"
+		>
 			{
 				filters.map((filter) => (
 					<button
@@ -126,7 +147,7 @@ const frameworks: Framework[] = [
 						data-framework-filter={filter}
 					>
 						<span class={styles.buttonLight} aria-hidden="true"></span>
-						<span>{filter}</span>
+						<span data-i18n={filterTextKeys[filter]}>{translate(filterTextKeys[filter])}</span>
 					</button>
 				))
 			}

@@ -7,11 +7,14 @@ import Stack from "../components/astro/Stack.astro";
 import About from "../components/astro/About.astro";
 import Contact from "../components/astro/Contact.astro";
 import Layout from "../layouts/Layout.astro";
+import { translate } from "../i18n/translations";
 ---
 
 <Layout
-	title="Damian Aceves | Portfolio"
-	description="Portfolio de Damian Aceves, desarrollador de software."
+	title={translate("meta.home.title")}
+	description={translate("meta.home.description")}
+	titleKey="meta.home.title"
+	descriptionKey="meta.home.description"
 >
 	<Header />
 	<main id="inicio">

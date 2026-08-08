@@ -1,5 +1,6 @@
 ---
 import styles from "./ToolsCabinet.module.css";
+import { translate } from "../../i18n/translations";
 
 // Componente interno reutilizado por la sección de tecnologías.
 interface Tool {
@@ -31,7 +32,9 @@ const tools: Tool[] = [
 			<div class={styles.crownTitle}>
 				<span class={styles.crownIcon} aria-hidden="true">⌘</span>
 				<p>03 /</p>
-				<h3 id="tools-title">Herramientas</h3>
+				<h3 id="tools-title" data-i18n="stack.tools.title">
+					{translate("stack.tools.title")}
+				</h3>
 			</div>
 
 			<span class:list={[styles.crownOrnament, styles.crownOrnamentRight]} aria-hidden="true">
@@ -42,7 +45,12 @@ const tools: Tool[] = [
 	</header>
 
 	<div class={styles.pegboard}>
-		<ul class={styles.toolGrid} aria-label="Herramientas de desarrollo">
+		<ul
+			class={styles.toolGrid}
+			aria-label={translate("stack.tools.label")}
+			data-i18n-attrs
+			data-i18n-attr-aria-label="stack.tools.label"
+		>
 			{
 				tools.map((tool) => (
 					<li class={styles.toolCard} data-tool-card>
@@ -70,7 +78,7 @@ const tools: Tool[] = [
 
 		<div class={styles.drawer}>
 			<span class={styles.drawerHandle}></span>
-			<p>Mis aliadas del día a día</p>
+			<p data-i18n="stack.tools.description">{translate("stack.tools.description")}</p>
 			<span class={styles.drawerMark}>■</span>
 		</div>
 	</footer>

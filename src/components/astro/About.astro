@@ -2,6 +2,7 @@
 import "@fontsource-variable/pixelify-sans";
 import "../styles/AboutWindow.css";
 import "../styles/AboutTimeline.css";
+import { translate } from "../../i18n/translations";
 ---
 
 <section class="about render-deferred" id="sobre-mi" aria-labelledby="about-title">
@@ -16,7 +17,7 @@ import "../styles/AboutTimeline.css";
 				loading="lazy"
 				decoding="async"
 			/>
-			<h2 id="about-title">Sobre mí</h2>
+			<h2 id="about-title" data-i18n="about.title">{translate("about.title")}</h2>
 		</header>
 
 		<article class="description-window" aria-labelledby="description-title" data-reveal style="--reveal-delay: 90ms">
@@ -24,7 +25,9 @@ import "../styles/AboutTimeline.css";
 				<span class="file-icon" aria-hidden="true">
 					<span></span>
 				</span>
-				<h3 id="description-title">Descripción.txt</h3>
+				<h3 id="description-title" data-i18n="about.filename">
+					{translate("about.filename")}
+				</h3>
 
 				<div class="window-controls" aria-hidden="true">
 					<span class="window-control window-control--minimize"></span>
@@ -37,7 +40,9 @@ import "../styles/AboutTimeline.css";
 				<figure class="character">
 					<img
 						src="/images/personaje.webp"
-						alt="Personaje de Damian con audífonos y una taza de café"
+						alt={translate("about.characterAlt")}
+						data-i18n-attrs
+						data-i18n-attr-alt="about.characterAlt"
 						width="995"
 						height="1061"
 						loading="lazy"
@@ -46,24 +51,27 @@ import "../styles/AboutTimeline.css";
 				</figure>
 
 				<p>
-					Soy Ingeniero en Sistemas Computacionales y desarrollador web y móvil, 
-					con interés en seguir creciendo como full-stack. Me gusta participar 
-					en todo el proceso de construcción de un producto: entender una necesidad, 
-					plantear una solución y convertirla en una experiencia clara y funcional para el usuario.
-                    <br><br>
-                    Me considero una persona curiosa, autodidacta y responsable, siempre 
-					con disposición para aprender nuevas herramientas y mejorar con cada proyecto.
+					<span data-i18n="about.description.1">{translate("about.description.1")}</span>
+					<br /><br />
+					<span data-i18n="about.description.2">{translate("about.description.2")}</span>
 				</p>
 			</div>
 
-			<footer class="window-status" aria-label="Estado del archivo">
+			<footer
+				class="window-status"
+				aria-label={translate("about.fileStatus")}
+				data-i18n-attrs
+				data-i18n-attr-aria-label="about.fileStatus"
+			>
 				<span class="status-light" aria-hidden="true"></span>
-				<span>LISTO</span>
+				<span data-i18n="about.ready">{translate("about.ready")}</span>
 			</footer>
 		</article>
 
 		<section class="journey" aria-labelledby="journey-title" data-reveal style="--reveal-delay: 120ms">
-			<h3 class="visually-hidden" id="journey-title">Experiencia y formación</h3>
+			<h3 class="visually-hidden" id="journey-title" data-i18n="about.journey">
+				{translate("about.journey")}
+			</h3>
 
 			<ol class="timeline">
 
@@ -75,7 +83,9 @@ import "../styles/AboutTimeline.css";
 						<span class="calendar-icon" aria-hidden="true">
 							<span></span>
 						</span>
-						<time datetime="2025-05">MAY 2025 — ACTUALIDAD</time>
+						<time datetime="2025-05" data-i18n="about.work.date">
+							{translate("about.work.date")}
+						</time>
 					</div>
 
 					<article class="timeline-card">
@@ -84,13 +94,11 @@ import "../styles/AboutTimeline.css";
 							<span></span>
 							<span></span>
 						</div>
-						<p class="entry-type">EXPERIENCIA_02.LOG</p>
-						<h4>Prácticas profesionales</h4>
-						<p class="entry-place">Vianko Mex S.A. de C.V. · Cosaif Logistics</p>
-						<p class="entry-description">
-							Participé en el desarrollo web y móvil de una plataforma ferroviaria, integrando
-							mejoras de interfaz, lógica de negocio, comunicación en tiempo real y trabajo con
-							APIs y PostgreSQL.
+						<p class="entry-type" data-i18n="about.work.type">{translate("about.work.type")}</p>
+						<h4 data-i18n="about.work.title">{translate("about.work.title")}</h4>
+						<p class="entry-place" data-i18n="about.work.place">{translate("about.work.place")}</p>
+						<p class="entry-description" data-i18n="about.work.description">
+							{translate("about.work.description")}
 						</p>
 					</article>
 				</li>
@@ -102,7 +110,9 @@ import "../styles/AboutTimeline.css";
 						<span class="calendar-icon" aria-hidden="true">
 							<span></span>
 						</span>
-						<time datetime="2026-01">AGO 2021 — ENE 2026</time>
+						<time datetime="2026-01" data-i18n="about.education.date">
+							{translate("about.education.date")}
+						</time>
 					</div>
 
 					<article class="timeline-card">
@@ -111,12 +121,13 @@ import "../styles/AboutTimeline.css";
 							<span></span>
 							<span></span>
 						</div>
-						<p class="entry-type">FORMACION_01.LOG</p>
-						<h4>Ingeniería en Sistemas Computacionales</h4>
-						<p class="entry-place">Instituto Tecnológico José Mario Molina Pasquel y Henríquez</p>
-						<p class="entry-description">
-							Finalicé mi formación profesional, consolidando bases en desarrollo de software,
-							bases de datos, análisis de sistemas y resolución de problemas.
+						<p class="entry-type" data-i18n="about.education.type">{translate("about.education.type")}</p>
+						<h4 data-i18n="about.education.title">{translate("about.education.title")}</h4>
+						<p class="entry-place" data-i18n="about.education.place">
+							{translate("about.education.place")}
+						</p>
+						<p class="entry-description" data-i18n="about.education.description">
+							{translate("about.education.description")}
 						</p>
 					</article>
 				</li>

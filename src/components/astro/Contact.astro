@@ -1,15 +1,21 @@
 ---
 import "@fontsource-variable/pixelify-sans";
 import "../styles/ContactCards.css";
+import { translate, type TranslationKey } from "../../i18n/translations";
 
 type ContactCard = {
 	title: string;
+	titleKey?: TranslationKey;
 	description: string;
+	descriptionKey?: TranslationKey;
 	icon: string;
 	iconWidth: number;
 	iconHeight: number;
 	href: string;
+	hrefKey?: TranslationKey;
 	action: string;
+	actionKey: TranslationKey;
+	ariaKey: TranslationKey;
 	theme: "github" | "mail" | "linkedin";
 	external?: boolean;
 };
@@ -22,28 +28,38 @@ const contactCards: ContactCard[] = [
 		iconWidth: 956,
 		iconHeight: 947,
 		href: "https://github.com/Damianx64",
-		action: "Visitar perfil",
+		action: translate("contact.github.action"),
+		actionKey: "contact.github.action",
+		ariaKey: "contact.github.aria",
 		theme: "github",
 		external: true,
 	},
 	{
-		title: "Correo",
-		description: "Háblame directamente",
+		title: translate("contact.email.title"),
+		titleKey: "contact.email.title",
+		description: translate("contact.email.description"),
+		descriptionKey: "contact.email.description",
 		icon: "/images/mail_bit.webp",
 		iconWidth: 1028,
 		iconHeight: 801,
-		href: "mailto:aceves.x64@gmail.com?subject=Contacto%20desde%20tu%20portafolio",
-		action: "Enviar correo",
+		href: translate("contact.email.href"),
+		hrefKey: "contact.email.href",
+		action: translate("contact.email.action"),
+		actionKey: "contact.email.action",
+		ariaKey: "contact.email.aria",
 		theme: "mail",
 	},
 	{
 		title: "LinkedIn",
-		description: "Conectemos profesionalmente",
+		description: translate("contact.linkedin.description"),
+		descriptionKey: "contact.linkedin.description",
 		icon: "/images/linkedin_bit.webp",
 		iconWidth: 766,
 		iconHeight: 788,
 		href: "https://www.linkedin.com/in/damián-alexander-aceves-navarrete-5a2400399",
-		action: "Ver perfil",
+		action: translate("contact.linkedin.action"),
+		actionKey: "contact.linkedin.action",
+		ariaKey: "contact.linkedin.aria",
 		theme: "linkedin",
 		external: true,
 	},
@@ -62,7 +78,7 @@ const contactCards: ContactCard[] = [
 				loading="lazy"
 				decoding="async"
 			/>
-			<h2 id="contact-title">Contacto</h2>
+			<h2 id="contact-title" data-i18n="contact.title">{translate("contact.title")}</h2>
 		</header>
 
 		<div class="contact-grid">
@@ -75,7 +91,12 @@ const contactCards: ContactCard[] = [
 						style={`--reveal-delay: ${index * 90 + 70}ms`}
 					>
 						<header class="contact-card__titlebar">
-							<h3 id={`contact-${contact.theme}-title`}>{contact.title}</h3>
+							<h3
+								id={`contact-${contact.theme}-title`}
+								data-i18n={contact.titleKey}
+							>
+								{contact.title}
+							</h3>
 							<span class="contact-card__close" aria-hidden="true" />
 						</header>
 
@@ -91,17 +112,20 @@ const contactCards: ContactCard[] = [
 								/>
 							</figure>
 
-							<p>{contact.description}</p>
+							<p data-i18n={contact.descriptionKey}>{contact.description}</p>
 							<span class="contact-card__separator" aria-hidden="true" />
 
 							<a
 								class="contact-card__action"
 								href={contact.href}
+								data-i18n-attrs
+								data-i18n-attr-href={contact.hrefKey}
+								data-i18n-attr-aria-label={contact.ariaKey}
 								target={contact.external ? "_blank" : undefined}
 								rel={contact.external ? "noreferrer" : undefined}
-								aria-label={`${contact.action} en ${contact.title}`}
+								aria-label={translate(contact.ariaKey)}
 							>
-								<span>{contact.action}</span>
+								<span data-i18n={contact.actionKey}>{contact.action}</span>
 								<span class="contact-card__arrow" aria-hidden="true">→</span>
 							</a>
 						</div>
