@@ -20,10 +20,9 @@ const languages: Language[] = [
 ---
 
 <section
-	class="stack render-deferred"
+	class="stack"
 	id="stack"
 	aria-labelledby="stack-title"
-	data-animated-section
 >
 	<div class="stack-shell">
 		<header class="stack-heading" data-reveal>
@@ -33,14 +32,22 @@ const languages: Language[] = [
 				alt=""
 				width="24"
 				height="24"
-				loading="lazy"
+				loading="eager"
 				decoding="async"
+				fetchpriority="low"
 			/>
 			<h2 id="stack-title" data-i18n="stack.title">{translate("stack.title")}</h2>
 		</header>
 
 		<div class="stack-cards">
-			<article class="language-disk" aria-labelledby="languages-title" data-reveal style="--reveal-delay: 70ms">
+			<article
+				class="language-disk"
+				aria-labelledby="languages-title"
+				data-animated-section
+				data-stack-segment="languages"
+				data-reveal
+				style="--reveal-delay: 70ms"
+			>
 				<div class="disk-label">
 					<div class="disk-icon-bay" aria-hidden="true">
 						<div class="document-icon">
@@ -70,7 +77,15 @@ const languages: Language[] = [
 							languages.map((language) => (
 								<li class="language-chip">
 									<span class="language-icon-slot" aria-hidden="true">
-										<img src={language.icon} alt="" loading="lazy" />
+										<img
+											src={language.icon}
+											alt=""
+											width="31"
+											height="31"
+											loading="eager"
+											decoding="async"
+											fetchpriority="low"
+										/>
 									</span>
 									<span>{language.name}</span>
 								</li>
@@ -91,11 +106,18 @@ const languages: Language[] = [
 				</div>
 			</article>
 
-			<div data-reveal style="--reveal-delay: 140ms">
+			<div
+				data-reveal
+				style="--reveal-delay: 140ms"
+			>
 				<FrameworkCassette />
 			</div>
 
-			<div class="tools-card" data-reveal style="--reveal-delay: 100ms">
+			<div
+				class="tools-card"
+				data-reveal
+				style="--reveal-delay: 100ms"
+			>
 				<ToolsCabinet />
 			</div>
 		</div>

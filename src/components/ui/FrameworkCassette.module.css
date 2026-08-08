@@ -276,7 +276,6 @@
 	border-radius: 50%;
 	background: #ead8b4;
 	box-shadow: inset 0 0 8px rgb(57 43 25 / 24%);
-	will-change: transform;
 }
 
 .reelCore::after {
@@ -323,6 +322,7 @@
 
 .cassette:hover .reelCore {
 	animation: reelSpin 1.3s linear infinite;
+	will-change: transform;
 }
 
 .cassette:hover .reel:nth-of-type(4) .reelCore {

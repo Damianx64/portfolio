@@ -21,7 +21,13 @@ const tools: Tool[] = [
 ];
 ---
 
-<article class={styles.cabinet} aria-labelledby="tools-title" data-tools-cabinet>
+<article
+	class={styles.cabinet}
+	aria-labelledby="tools-title"
+	data-animated-section
+	data-stack-segment="tools"
+	data-tools-cabinet
+>
 	<header class={styles.cabinetCrown}>
 		<div class={styles.crownCap} aria-hidden="true"></div>
 
@@ -58,7 +64,14 @@ const tools: Tool[] = [
 						<div class={styles.toolLabel}>
 							<span class={styles.toolIcon} aria-hidden="true">
 								{tool.icon ? (
-									<img src={tool.icon} alt="" loading="lazy" decoding="async" />
+									<img
+										src={tool.icon}
+										alt=""
+										width="59"
+										height="59"
+										loading="lazy"
+										decoding="async"
+									/>
 								) : (
 									genericToolIcon
 								)}

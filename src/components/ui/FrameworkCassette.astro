@@ -36,7 +36,13 @@ const frameworks: Framework[] = [
 ];
 ---
 
-<article class={styles.cassette} aria-labelledby="frameworks-title" data-framework-cassette>
+<article
+	class={styles.cassette}
+	aria-labelledby="frameworks-title"
+	data-animated-section
+	data-framework-cassette
+	data-stack-segment="frameworks"
+>
 	<div class={styles.cornerScrew} aria-hidden="true"></div>
 	<div class={styles.cornerScrew} aria-hidden="true"></div>
 	<div class={styles.cornerScrew} aria-hidden="true"></div>
@@ -114,7 +120,15 @@ const frameworks: Framework[] = [
 								<li class={styles.frameworkChip}>
 									<span class={styles.frameworkIcon} aria-hidden="true">
 										{framework.icon ? (
-											<img src={framework.icon} alt="" loading="lazy" decoding="async" />
+											<img
+												src={framework.icon}
+												alt=""
+												width="31"
+												height="31"
+												loading={filter === "Frontend" ? "eager" : "lazy"}
+												decoding="async"
+												fetchpriority={filter === "Frontend" ? "low" : undefined}
+											/>
 										) : (
 											genericFrameworkIcon
 										)}
