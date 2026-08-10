@@ -78,11 +78,10 @@ const languages: Language[] = [
 								<li class="language-chip">
 									<span class="language-icon-slot" aria-hidden="true">
 										<img
-											src={language.icon}
+											data-stack-src={language.icon}
 											alt=""
 											width="31"
 											height="31"
-											loading="eager"
 											decoding="async"
 											fetchpriority="low"
 										/>
@@ -123,6 +122,123 @@ const languages: Language[] = [
 		</div>
 	</div>
 </section>
+
+<script>
+	type NetworkInformation = {
+		effectiveType?: string;
+		saveData?: boolean;
+	};
+
+	type NavigatorWithConnection = Navigator & {
+		connection?: NetworkInformation;
+	};
+
+	type WindowWithIdleCallback = Window & {
+		requestIdleCallback?: (
+			callback: () => void,
+			options?: { timeout: number },
+		) => number;
+	};
+
+	const stackSection = document.querySelector<HTMLElement>("#stack");
+
+	if (stackSection && stackSection.dataset.iconLoaderReady !== "true") {
+		stackSection.dataset.iconLoaderReady = "true";
+
+		const pendingIcons = Array.from(
+			stackSection.querySelectorAll<HTMLImageElement>("img[data-stack-src]"),
+		).sort(
+			(firstIcon, secondIcon) =>
+				Number(Boolean(firstIcon.closest("[hidden]"))) -
+				Number(Boolean(secondIcon.closest("[hidden]"))),
+		);
+		const connection = (navigator as NavigatorWithConnection).connection;
+		const conserveData =
+			connection?.saveData === true ||
+			connection?.effectiveType === "slow-2g" ||
+			connection?.effectiveType === "2g";
+		let nextIconIndex = 0;
+		let prioritizeQueue = false;
+		let queueRunning = false;
+		let proximityObserver: IntersectionObserver | undefined;
+
+		const scheduleDuringIdle = (callback: () => void, delay = 0) => {
+			window.setTimeout(() => {
+				const idleWindow = window as WindowWithIdleCallback;
+
+				if (idleWindow.requestIdleCallback) {
+					idleWindow.requestIdleCallback(callback, {
+						timeout: prioritizeQueue ? 250 : 1500,
+					});
+				} else {
+					callback();
+				}
+			}, delay);
+		};
+
+		const loadNextIcon = () => {
+			const icon = pendingIcons[nextIconIndex];
+			if (!icon) {
+				queueRunning = false;
+				proximityObserver?.disconnect();
+				return;
+			}
+
+			nextIconIndex += 1;
+			const source = icon.dataset.stackSrc;
+			if (!source) {
+				scheduleDuringIdle(loadNextIcon);
+				return;
+			}
+
+			if (prioritizeQueue) icon.fetchPriority = "auto";
+
+			const continueQueue = () => {
+				icon.removeEventListener("load", continueQueue);
+				icon.removeEventListener("error", continueQueue);
+				scheduleDuringIdle(loadNextIcon, prioritizeQueue ? 0 : 100);
+			};
+
+			icon.addEventListener("load", continueQueue);
+			icon.addEventListener("error", continueQueue);
+			icon.src = source;
+			delete icon.dataset.stackSrc;
+
+			if (icon.complete) continueQueue();
+		};
+
+		const startBackgroundQueue = () => {
+			if (queueRunning) return;
+
+			queueRunning = true;
+			scheduleDuringIdle(loadNextIcon);
+		};
+
+		if ("IntersectionObserver" in window) {
+			proximityObserver = new IntersectionObserver(
+				(entries) => {
+					if (!entries.some((entry) => entry.isIntersecting)) return;
+
+					prioritizeQueue = true;
+					startBackgroundQueue();
+					proximityObserver?.disconnect();
+				},
+				{ rootMargin: conserveData ? "200px 0px" : "1200px 0px", threshold: 0 },
+			);
+			proximityObserver.observe(stackSection);
+		} else {
+			prioritizeQueue = true;
+		}
+
+		if (!conserveData) {
+			if (document.readyState === "complete") {
+				startBackgroundQueue();
+			} else {
+				window.addEventListener("load", startBackgroundQueue, { once: true });
+			}
+		}
+	}
+</script>
 
 <style>
 	.stack {

@@ -121,13 +121,12 @@ const frameworks: Framework[] = [
 									<span class={styles.frameworkIcon} aria-hidden="true">
 										{framework.icon ? (
 											<img
-												src={framework.icon}
+												data-stack-src={framework.icon}
 												alt=""
 												width="31"
 												height="31"
-												loading={filter === "Frontend" ? "eager" : "lazy"}
 												decoding="async"
-												fetchpriority={filter === "Frontend" ? "low" : undefined}
+												fetchpriority="low"
 											/>
 										) : (
 											genericFrameworkIcon

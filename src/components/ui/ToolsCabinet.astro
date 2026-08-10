@@ -65,12 +65,12 @@ const tools: Tool[] = [
 							<span class={styles.toolIcon} aria-hidden="true">
 								{tool.icon ? (
 									<img
-										src={tool.icon}
+										data-stack-src={tool.icon}
 										alt=""
 										width="59"
 										height="59"
-										loading="lazy"
 										decoding="async"
+										fetchpriority="low"
 									/>
 								) : (
 									genericToolIcon
