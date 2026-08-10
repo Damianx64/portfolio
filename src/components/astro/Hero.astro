@@ -338,7 +338,7 @@ import { translate } from "../../i18n/translations";
 		outline-offset: 5px;
 	}
 
-	@media (min-width: 1181px) and (max-height: 820px) {
+	@media (min-width: 1451px) and (max-height: 820px) {
 		.hero-copy {
 			top: 4%;
 			width: 47%;
@@ -389,38 +389,102 @@ import { translate } from "../../i18n/translations";
 		}
 	}
 
-	@media (max-width: 1180px) {
+	@media (max-width: 1450px) {
 		.hero {
-			height: calc(100svh - var(--sticky-header-height, 202px));
-			min-height: 520px;
+			display: grid;
+			height: auto;
+			min-height: max(620px, calc(100svh - var(--sticky-header-height, 202px)));
+			grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
+			grid-template-rows: auto auto;
+			align-content: center;
+			column-gap: clamp(28px, 4vw, 56px);
+			padding: clamp(34px, 5vw, 64px) clamp(28px, 5vw, 60px)
+				clamp(38px, 5vw, 64px) clamp(70px, 8vw, 96px);
 		}
 
 		.hero-copy {
-			top: 5%;
-			width: 52%;
+			position: relative;
+			top: auto;
+			left: auto;
+			z-index: 3;
+			width: 100%;
+			grid-column: 1;
+			grid-row: 1;
+		}
+
+		.hero-profile {
+			width: clamp(92px, 10vw, 116px);
+			margin-bottom: clamp(10px, 1.5vw, 16px);
 		}
 
 		.hero-copy h1 {
-			font-size: clamp(3.4rem, 5.35vw, 4.5rem);
+			font-size: clamp(3rem, 5.25vw, 4rem);
+			line-height: 0.98;
+			text-wrap: balance;
 		}
 
 		.hero-role {
-			font-size: clamp(1.45rem, 2.35vw, 2rem);
+			margin-top: clamp(14px, 2vw, 22px);
+			font-size: clamp(1.3rem, 2.3vw, 1.8rem);
+			line-height: 1.08;
+			text-wrap: balance;
 		}
 
 		.hero-description {
-			max-width: 58vw;
-			font-size: clamp(0.82rem, 1.25vw, 0.95rem);
+			max-width: 56ch;
+			margin-top: clamp(16px, 2vw, 22px);
+			padding-top: clamp(13px, 1.5vw, 18px);
+			font-size: clamp(0.82rem, 1.15vw, 0.94rem);
+			line-height: 1.45;
 		}
 
 		.hero-actions {
-			top: 67%;
-			gap: 13px;
+			position: relative;
+			top: auto;
+			left: auto;
+			width: 100%;
+			grid-column: 1;
+			grid-row: 2;
+			gap: clamp(9px, 1.2vw, 13px);
+			margin-top: clamp(24px, 3vw, 34px);
 		}
 
 		.hero-button {
 			min-width: 0;
-			padding-inline: 18px;
+			height: clamp(48px, 5vw, 56px);
+			gap: 9px;
+			padding-inline: clamp(12px, 1.5vw, 18px);
+			font-size: clamp(1rem, 1.45vw, 1.2rem);
+		}
+
+		.hero-button--cv {
+			min-width: clamp(76px, 8vw, 96px);
+		}
+
+		.hero-plants {
+			left: 0;
+			height: min(100%, 900px);
+			transform: translateX(-42%);
+		}
+	}
+
+	@media (min-width: 781px) and (max-width: 860px) {
+		.hero {
+			min-height: max(670px, calc(100svh - var(--sticky-header-height, 202px)));
+		}
+
+		.hero-actions {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.hero-button {
+			width: 100%;
+		}
+
+		.hero-button--cv {
+			width: calc(50% - 5px);
+			grid-column: 1 / -1;
 		}
 	}
 
@@ -428,10 +492,11 @@ import { translate } from "../../i18n/translations";
 		.hero {
 			display: flex;
 			height: auto;
-			min-height: max(600px, calc(100svh - var(--sticky-header-height, 104px)));
+			min-height: max(640px, calc(100svh - var(--sticky-header-height, 104px)));
 			flex-direction: column;
-			padding: clamp(28px, 7vw, 42px) 6vw clamp(30px, 8vw, 48px)
-				clamp(54px, 16vw, 78px);
+			align-items: center;
+			padding: clamp(26px, 6vw, 40px) clamp(20px, 5vw, 38px)
+				clamp(32px, 7vw, 46px) clamp(52px, 13vw, 78px);
 		}
 
 		.hero-art {
@@ -440,9 +505,9 @@ import { translate } from "../../i18n/translations";
 
 		.hero-plants {
 			z-index: 1;
-			left: 19%;
-			height: 100%;
-			transform: translateX(-55%);
+			left: 0;
+			height: min(100%, 780px);
+			transform: translateX(-60%);
 		}
 
 		.hero-copy {
@@ -460,19 +525,19 @@ import { translate } from "../../i18n/translations";
 		}
 
 		.hero-copy h1 {
-			max-width: 11ch;
+			max-width: 12ch;
 			margin-inline: auto;
-			font-size: clamp(2.75rem, 12vw, 4.3rem);
+			font-size: clamp(2.6rem, 10vw, 4.05rem);
 			letter-spacing: 0;
-			line-height: 0.98;
+			line-height: 1;
 			text-align: center;
 			text-wrap: balance;
 		}
 
 		.hero-role {
-			max-width: 24ch;
+			max-width: 26ch;
 			margin: clamp(16px, 4vw, 22px) auto 0;
-			font-size: clamp(1.25rem, 5.6vw, 1.85rem);
+			font-size: clamp(1.2rem, 4.6vw, 1.75rem);
 			line-height: 1.12;
 			text-align: center;
 			text-wrap: balance;
@@ -484,8 +549,7 @@ import { translate } from "../../i18n/translations";
 			max-width: 46ch;
 			margin: clamp(18px, 5vw, 26px) auto 0;
 			padding-top: clamp(14px, 4vw, 20px);
-			padding-left: 2%;
-			font-size: clamp(0.86rem, 2.6vw, 1rem);
+			font-size: clamp(0.84rem, 2.4vw, 0.98rem);
 			font-weight: 500;
 			line-height: 1.5;
 			text-align: left;
@@ -498,7 +562,7 @@ import { translate } from "../../i18n/translations";
 			left: auto;
 			display: grid;
 			width: 100%;
-			max-width: 560px;
+			max-width: 540px;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			gap: clamp(10px, 3vw, 14px);
 			margin-top: clamp(28px, 8vw, 46px);
@@ -519,17 +583,35 @@ import { translate } from "../../i18n/translations";
 		}
 	}
 
+	@media (max-width: 560px) {
+		.hero-actions {
+			max-width: 400px;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.hero-button--cv {
+			width: calc(50% - clamp(5px, 1.5vw, 7px));
+			grid-column: 1 / -1;
+			justify-self: center;
+		}
+	}
+
 	@media (max-width: 480px) {
 		.hero {
-			min-height: max(580px, calc(100svh - var(--sticky-header-height, 104px)));
+			min-height: max(650px, calc(100svh - var(--sticky-header-height, 104px)));
 			padding-top: 24px;
-			padding-right: 18px;
-			padding-bottom: 30px;
-			padding-left: clamp(48px, 15vw, 62px);
+			padding-right: clamp(16px, 5vw, 22px);
+			padding-bottom: 32px;
+			padding-left: clamp(44px, 13vw, 56px);
+		}
+
+		.hero-profile {
+			width: clamp(82px, 23vw, 98px);
+			margin-bottom: 12px;
 		}
 
 		.hero-copy h1 {
-			font-size: clamp(2.55rem, 12vw, 3.25rem);
+			font-size: clamp(2.35rem, 11.5vw, 3.05rem);
 		}
 
 		.hero-role {
@@ -546,19 +628,19 @@ import { translate } from "../../i18n/translations";
 
 		.hero-actions {
 			gap: 10px;
-			margin-top: 26px;
+			margin-top: 24px;
 		}
 
 		.hero-button {
 			height: 48px;
-			gap: 8px;
-			padding-inline: 9px;
-			font-size: clamp(0.9rem, 4vw, 1rem);
+			gap: 5px;
+			padding-inline: 5px;
+			font-size: clamp(0.78rem, 3.6vw, 0.95rem);
 		}
 
 		.hero-button svg {
-			width: 20px;
-			height: 20px;
+			width: 18px;
+			height: 18px;
 		}
 	}
 

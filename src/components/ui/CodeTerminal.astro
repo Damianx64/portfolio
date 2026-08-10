@@ -190,15 +190,24 @@ import { translate } from "../../i18n/translations";
 		}
 	}
 
-	@media (max-width: 1180px) and (min-width: 781px) {
+	@media (max-width: 1450px) and (min-width: 781px) {
 		.code-terminal {
-			right: 2%;
-			width: clamp(280px, 36vw, 390px);
+			position: relative;
+			top: auto;
+			right: auto;
+			width: min(100%, 420px);
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			align-self: center;
+			justify-self: end;
+			transform: none;
 		}
 
 		.code-terminal__screen {
-			min-height: 226px;
+			min-height: 218px;
+			padding: clamp(15px, 2vw, 21px);
 			font-size: clamp(0.74rem, 1.15vw, 0.86rem);
+			line-height: 1.65;
 		}
 	}
 
